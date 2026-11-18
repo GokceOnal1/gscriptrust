@@ -1,5 +1,8 @@
 /target
 /editors
 
+*.exe
+*.pdb
+
 CLAUDE.md
 claude-notes.md

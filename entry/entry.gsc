@@ -1,1 +1,1 @@
-write("current gscriptrust tree walking interpreter")
+write("hello world!");

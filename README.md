@@ -25,6 +25,8 @@ For example, ```string.indexOf( \ something \ )```.
 Looking ahead to the distant future, I want to write a graphics library for GScript (it will be based
 on the SDL3 Rust bindings)
 
+Also in progress right now...I'm trying to convert from a tree-walking interpreter implementation to a bytecode/VM compiler implementation instead (following Nystrom's "Crafting Interpreters" book which I've been really loving!)
+
 ## Other
 
 Nothing for now...

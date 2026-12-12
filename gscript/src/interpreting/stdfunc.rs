@@ -1,6 +1,6 @@
-use crate::error::*;
+use gscript_syntax::error::*;
 use crate::visitor::*;
-use crate::parsing::ast::*;
+use gscript_syntax::ast::*;
 use rand::Rng;
 
 

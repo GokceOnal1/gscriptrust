@@ -42,9 +42,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "gscript-syntax"
+version = "0.1.0"
+dependencies = [
+ "colored",
+]
+
+[[package]]
 name = "gscript-vm"
 version = "0.1.0"
 dependencies = [
+ "gscript-syntax",
  "num_enum",
 ]
 
@@ -52,7 +60,7 @@ dependencies = [
 name = "gscriptrust"
 version = "0.1.0"
 dependencies = [
- "colored",
+ "gscript-syntax",
  "rand",
  "sdl3",
 ]

@@ -1,6 +1,6 @@
-use gscriptrust::lexer::*;
-use gscriptrust::error::*;
-use gscriptrust::parser::*;
+use gscript_syntax::lexer::*;
+use gscript_syntax::error::*;
+use gscript_syntax::parser::*;
 use gscriptrust::visitor::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -37,10 +37,10 @@ fn main() {
     //visit GScript standard libraries (string, ..)
     visitor.preload = true;
     //string library
-    let string_gsc_root = gscriptrust::ast::ASTNode::new(gscriptrust::ast::AST::IMPORT{filename: "string.gsc".to_string(), object_name: String::new()}, ErrorInfo::new_empty()   );
+    let string_gsc_root = gscript_syntax::ast::ASTNode::new(gscript_syntax::ast::AST::IMPORT{filename: "string.gsc".to_string(), object_name: String::new()}, ErrorInfo::new_empty()   );
     visitor.visit_import(&string_gsc_root);
     //list library
-    let list_gsc_root = gscriptrust::ast::ASTNode::new(gscriptrust::ast::AST::IMPORT{filename: "list.gsc".to_string(), object_name: String::new()}, ErrorInfo::new_empty()   );
+    let list_gsc_root = gscript_syntax::ast::ASTNode::new(gscript_syntax::ast::AST::IMPORT{filename: "list.gsc".to_string(), object_name: String::new()}, ErrorInfo::new_empty()   );
     visitor.visit_import(&list_gsc_root);
     
     //end visit GScript standard libraries

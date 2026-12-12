@@ -1,7 +1,7 @@
-use crate::errors::error::*;
-use crate::parsing::ast::*;
-use crate::parsing::token::*;
-use crate::scope::*;
+use gscript_syntax::error::*;
+use gscript_syntax::ast::*;
+use gscript_syntax::token::*;
+use gscript_syntax::scope::*;
 use crate::stdfunc::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -1860,13 +1860,13 @@ impl Visitor {
                     self.errorstack.borrow().terminate_gs();
                     return ASTNode::new_noop();
                 }
-                let mut lexer = crate::parsing::lexer::Lexer::new(
+                let mut lexer = gscript_syntax::lexer::Lexer::new(
                     &format!("{}/{}", file_prefix, filename.clone()),
                     Rc::clone(&self.errorstack),
                 );
                 lexer.lex();
                 let mut parser =
-                    crate::parsing::parser::Parser::new(&lexer.tokens, Rc::clone(&self.errorstack));
+                    gscript_syntax::parser::Parser::new(&lexer.tokens, Rc::clone(&self.errorstack));
                 let ast_compound = parser.parse_compound().unwrap();
                 if self.preload {
                     self.visit(&ast_compound);

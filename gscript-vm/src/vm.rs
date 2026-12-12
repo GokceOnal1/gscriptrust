@@ -53,10 +53,6 @@ impl VM {
                     let v = -self.value_stack.pop().unwrap();
                     self.value_stack.push(v);
                 },
-                OpCode::OP_NEGATE => {
-                    let v = -self.value_stack.pop().unwrap();
-                    self.value_stack.push(v);
-                },
                 OpCode::OP_ADD => self.bin_op(f32::add),
                 OpCode::OP_SUBTRACT => self.bin_op(f32::sub),
                 OpCode::OP_MULTIPLY => self.bin_op(f32::mul),

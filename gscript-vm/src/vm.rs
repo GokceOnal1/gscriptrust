@@ -3,7 +3,7 @@ use super::OpCode;
 use std::ops::{Add, Sub, Mul, Div};
 
 pub struct VM {
-    pc: u8,
+    pc: usize,
     pub debug: bool,
     value_stack: Vec<f32>
 }

@@ -10,8 +10,8 @@ impl ValuePool {
     pub fn write_value(&mut self, v: f32) {
         self.value_vec.push(v);
     }
-    pub fn top_index(&self) -> u8 {
-        (self.value_vec.len() - 1).try_into().unwrap()
+    pub fn top_index(&self) -> Option<u8> {
+        u8::try_from(self.value_vec.len() - 1).ok()
     }
     pub fn print_value_at(&self, i: usize) {
         print!("'{}'", self.value_vec.get(i).unwrap());

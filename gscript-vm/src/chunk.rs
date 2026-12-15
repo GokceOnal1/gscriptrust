@@ -39,7 +39,7 @@ impl Chunk {
     pub fn new() -> Self {
         Self::default()
     }
-    pub fn byte_at(&self, i: u8) -> u8 {
+    pub fn byte_at(&self, i: usize) -> u8 {
         *self.chunk_vec.get(i as usize).unwrap()
     }
     pub fn val_at(&self, i: u8) -> f32 {
@@ -50,7 +50,7 @@ impl Chunk {
         self.chunk_vec.push(x);
         self.lines_vec.push(line);
     }
-    pub fn write_vp(&mut self, v: f32) -> u8 {
+    pub fn write_vp(&mut self, v: f32) -> Option<u8> {
         self.values.write_value(v);
         self.values.top_index()
     }
